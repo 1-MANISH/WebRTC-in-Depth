@@ -1,4 +1,5 @@
 
+// join first time
 //on connection get all available offers and call createOfferEls
 socket.on('availableOffers',offers=>{
     console.log(offers)
@@ -21,13 +22,13 @@ socket.on('receivedIceCandidateFromServer',iceCandidate=>{
 })
 
 function createOfferEls(offers){
-    //make green answer button for this new offer
-    const answerEl = document.querySelector('#answer');
-    offers.forEach(o=>{
-        console.log(o);
-        const newOfferEl = document.createElement('div');
-        newOfferEl.innerHTML = `<button class="btn btn-success col-1">Answer ${o.offererUserName}</button>`
-        newOfferEl.addEventListener('click',()=>answerOffer(o))
-        answerEl.appendChild(newOfferEl);
-    })
+        //make green answer button for this new offer
+        const answerEl = document.querySelector('#answer');
+        offers.forEach(o=>{
+                console.log(o);
+                const newOfferEl = document.createElement('div');
+                newOfferEl.innerHTML = `<button class="btn btn-success col-1">Answer ${o.offererUserName}</button>`
+                newOfferEl.addEventListener('click',()=>answerOffer(o))
+                answerEl.appendChild(newOfferEl);
+        })
 }

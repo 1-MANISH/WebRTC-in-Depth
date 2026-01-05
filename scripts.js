@@ -5,9 +5,10 @@ document.querySelector('#user-name').innerHTML = userName;
 //if trying it on a phone, use this instead...
 // const socket = io.connect('https://LOCAL-DEV-IP-HERE:8181/',{
 const socket = io.connect('https://localhost:8181/',{
-    auth: {
-        userName,password
-    }
+        auth: {
+                userName,
+                password
+        }
 })
 
 const localVideoEl = document.querySelector('#local-video');
@@ -19,34 +20,34 @@ let peerConnection; //the peerConnection that the two clients use to talk
 let didIOffer = false;
 
 let peerConfiguration = {
-    iceServers:[
-        {
-            urls:[
-              'stun:stun.l.google.com:19302',
-              'stun:stun1.l.google.com:19302'
-            ]
-        }
-    ]
+        iceServers:[ // stun servers
+                {
+                        urls:[
+                                'stun:stun.l.google.com:19302',
+                                'stun:stun1.l.google.com:19302'
+                        ]
+                }
+        ]
 }
 
 //when a client initiates a call
 const call = async e=>{
-    await fetchUserMedia();
+        await fetchUserMedia();
 
-    //peerConnection is all set with our STUN servers sent over
-    await createPeerConnection();
+        //peerConnection is all set with our STUN servers sent over
+        await createPeerConnection();
 
-    //create offer time!
-    try{
-        console.log("Creating offer...")
-        const offer = await peerConnection.createOffer();
-        console.log(offer);
-        peerConnection.setLocalDescription(offer);
-        didIOffer = true;
-        socket.emit('newOffer',offer); //send offer to signalingServer
-    }catch(err){
-        console.log(err)
-    }
+        //create offer time!
+        try{
+                console.log("Creating offer...")
+                const offer = await peerConnection.createOffer();
+                console.log(offer);
+                peerConnection.setLocalDescription(offer);
+                didIOffer = true;
+                socket.emit('newOffer',offer); //send offer to signalingServer
+        }catch(err){
+                console.log(err)
+        }
 
 }
 
@@ -96,6 +97,7 @@ const fetchUserMedia = ()=>{
 }
 
 const createPeerConnection = (offerObj)=>{
+        
     return new Promise(async(resolve, reject)=>{
         //RTCPeerConnection is the thing that creates the connection
         //we can pass a config object, and that config object can contain stun servers
